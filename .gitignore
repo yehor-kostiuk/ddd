@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# VS Code, Rider & macOS
+.vscode/
+.idea/
+.DS_Store
