@@ -3,6 +3,8 @@
     <Project Path="src/HousingStock.Application/HousingStock.Application.csproj" />
     <Project Path="src/HousingStock.Domain/HousingStock.Domain.csproj" />
     <Project Path="src/HousingStock.Infrastructure/HousingStock.Infrastructure.csproj" />
+    <Project Path="src/HousingStock.Integration/HousingStock.Integration.csproj" />
+    <Project Path="src/PlacementCoordination/PlacementCoordination.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/HousingStock.Tests/HousingStock.Tests.csproj" />
