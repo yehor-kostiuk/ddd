@@ -20,6 +20,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\HousingStock.Domain\HousingStock.Domain.csproj" />
+    <ProjectReference Include="..\..\src\HousingStock.Application\HousingStock.Application.csproj" />
+    <ProjectReference Include="..\..\src\HousingStock.Infrastructure\HousingStock.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
