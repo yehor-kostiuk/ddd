@@ -38,4 +38,29 @@ public sealed class BookingService
         _repository.Stage(loaded.Aggregate, loaded.Revision);
         await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task BookFromIntegrationAsync<TMessage>(
+        string rawJson,
+        DateTimeOffset now,
+        Func<string, DateTimeOffset, TMessage> parse,
+        Func<TMessage, EmployeeId> employeeIdOf,
+        Func<TMessage, PlacementApproval> toLocal,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(parse);
+        ArgumentNullException.ThrowIfNull(employeeIdOf);
+        ArgumentNullException.ThrowIfNull(toLocal);
+
+        var message = parse(rawJson, now);
+        var employeeId = employeeIdOf(message);
+        var approval = toLocal(message);
+
+        var loaded = await _repository.FindAsync(approval.PlaceId, cancellationToken)
+            ?? throw new DomainException($"Місце розміщення з ідентифікатором {approval.PlaceId} не знайдено.");
+
+        loaded.Aggregate.CreateReservation(employeeId, approval.ApprovedPeriod, approval);
+
+        _repository.Stage(loaded.Aggregate, loaded.Revision);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+    }
 }
