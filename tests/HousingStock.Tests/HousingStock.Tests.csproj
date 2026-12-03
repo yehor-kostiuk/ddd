@@ -22,6 +22,8 @@
     <ProjectReference Include="..\..\src\HousingStock.Domain\HousingStock.Domain.csproj" />
     <ProjectReference Include="..\..\src\HousingStock.Application\HousingStock.Application.csproj" />
     <ProjectReference Include="..\..\src\HousingStock.Infrastructure\HousingStock.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\HousingStock.Integration\HousingStock.Integration.csproj" />
+    <ProjectReference Include="..\..\src\PlacementCoordination\PlacementCoordination.csproj" />
   </ItemGroup>
 
 </Project>
