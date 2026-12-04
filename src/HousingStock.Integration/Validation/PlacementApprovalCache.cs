@@ -19,7 +19,7 @@ public sealed class PlacementApprovalCache
     {
         ArgumentNullException.ThrowIfNull(normalizedMessage);
 
-        var canonical = PlacementApprovalContract.Canonical(normalizedMessage);
+        var canonical = PlacementApprovalContract.Canonical(normalizedMessage); 
 
         if (_byMessageId.TryGetValue(normalizedMessage.MessageId, out var existing))
         {

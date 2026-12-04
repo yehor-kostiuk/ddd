@@ -3,6 +3,8 @@
   <ItemGroup>
     <ProjectReference Include="..\HousingStock.Application\HousingStock.Application.csproj" />
     <ProjectReference Include="..\HousingStock.Domain\HousingStock.Domain.csproj" />
+    <ProjectReference Include="..\HousingStock.Integration\HousingStock.Integration.csproj" />
+    <ProjectReference Include="..\PlacementCoordination\PlacementCoordination.csproj" />
   </ItemGroup>
 
   <PropertyGroup>
